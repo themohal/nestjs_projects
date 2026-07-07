@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NestJS Gemini Streaming</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="chat-panel" aria-label="AI streaming demo">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">NestJS + SSE + Gemini 2.5 Flash</p>
+            <h1>AI Streaming Application</h1>
+          </div>
+          <div class="stream-badge" id="statusBadge">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="statusText">Ready</span>
+          </div>
+        </header>
+
+        <section class="conversation" id="conversation" aria-live="polite">
+          <div class="message assistant">
+            <div class="avatar" aria-hidden="true">AI</div>
+            <div class="bubble">
+              <p>
+                Ask a question and watch the answer arrive progressively through
+                Server-Sent Events.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <form class="composer" id="promptForm">
+          <label class="sr-only" for="promptInput">Prompt</label>
+          <textarea
+            id="promptInput"
+            name="prompt"
+            rows="3"
+            maxlength="4000"
+            placeholder="Ask Gemini to explain streaming architecture in simple words..."
+            required
+          ></textarea>
+          <button type="submit" id="sendButton">
+            <span>Send</span>
+          </button>
+        </form>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
